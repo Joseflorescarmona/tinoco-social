@@ -71,3 +71,4 @@ Decisions (small steps every day):
 | Date | Followers | Real follows/day | Best post reach | Site opens ES/US | Testers |
 |---|---|---|---|---|---|
 | 28 Nov | 179 | +3 to +6 | 113 (pom-pom) | 10 / 39 (by 09:30) | 11/12 |
+| 29 Nov | 180 | +2 (27 Nov) | 120 (27 Nov) | 23/39 (28 Nov) | 11/12 |
