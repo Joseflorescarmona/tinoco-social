@@ -71,7 +71,68 @@ const SCRIPTS = {
     }
     rec = false; await r;
   },
+  async penguin() {
+    await b.go("https://tinocokids.com/penguin/"); await wait(800);
+    await jclick("#go"); await wait(1500);
+    const r = start();
+    await wait(1000);
+    // Follow the game's own gold hint (.hint = the right next step); first move: any allowed arrow.
+    await jclick(".pg-dir.want"); await wait(900);
+    for (let i = 0; i < 40; i++) {
+      const pressed = await b.ev(`(()=>{const e=document.querySelector('.pg-dir.hint');if(!e)return false;const r=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,pointerId:1,pointerType:'touch',isPrimary:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2};e.dispatchEvent(new PointerEvent('pointerdown',o));e.dispatchEvent(new PointerEvent('pointerup',o));e.click();return true})()`);
+      if (pressed) await wait(950); else await wait(350);
+      if (await b.ev(`!![...document.querySelectorAll('[class*=balloon],[class*=Balloon]')].some(x=>x.offsetWidth)`)) break;
+    }
+    await wait(2200); rec = false; await r;
+  },
+  async day() {
+    await b.go("https://tinocokids.com/day/"); await wait(800);
+    await jclick("#go"); await wait(1500);
+    const r = start();
+    await wait(1200);
+    const ORDER = ["wake up", "get dressed", "have breakfast", "brush", "go to school", "play", "lunch", "come home", "bath", "dinner", "story", "go to bed", "sleep"];
+    for (let k = 0; k < 7; k++) {
+      const labels = await b.ev(`[...document.querySelectorAll('button.dy-card')].filter(x=>x.offsetWidth&&!x.disabled).map(x=>(x.getAttribute('aria-label')||x.innerText).toLowerCase())`);
+      if (!labels?.length) { await wait(900); continue; }
+      const best = labels.map((l) => [ORDER.findIndex((o) => l.includes(o)), l]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0];
+      if (!best) break;
+      await jtext("button.dy-card", best[1]); await wait(1100);
+    }
+    await wait(2200); rec = false; await r;
+  },
+  async farm() {
+    await b.go("https://tinocokids.com/city/"); await wait(800);
+    await jclick("#go"); await wait(1200);
+    await jclick("button.mode"); await wait(1500); await jclick("#go"); await wait(1200);
+    const r = start();
+    await wait(1000);
+    const n = await b.ev(`document.querySelectorAll('button.cy-veh').length`);
+    for (let i = 0; i < Math.min(n, 5); i++) { await b.ev(`document.querySelectorAll('button.cy-veh')[${i}]?.click()`); await wait(1500); }
+    await jclick("#daynight"); await wait(2400);
+    rec = false; await r;
+  },
+  async detective() { await clueGame("detective", "cat"); },
+  async feelings() { await clueGame("feelings", "sad"); },
 };
+// Detective / Feelings: glide the magnifying glass (mouse pointer moves over the scene) to each clue and rest on it.
+async function clueGame(game, answer) {
+  await b.go(`https://tinocokids.com/${game}/`); await wait(800);
+  await jclick("#go"); await wait(1800);
+  const r = start();
+  await wait(1200);
+  let at = null;
+  for (let k = 0; k < 3; k++) {
+    const g = await b.ev(`(()=>{const e=[...document.querySelectorAll('.pdt-glint')][${k}];if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}})()`);
+    if (!g) break;
+    const from = at || { x: g.x - 90, y: g.y + 60 };
+    await b.ev(`(async()=>{const P=${JSON.stringify(Array.from({ length: 22 }, (_, i) => [from.x + ((g.x - from.x) * i) / 21, from.y + ((g.y - from.y) * i) / 21]))};
+      for(const [x,y] of P){(document.elementFromPoint(x,y)||document.body).dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',pointerId:1,isPrimary:true,clientX:x,clientY:y}));await new Promise(z=>setTimeout(z,45));}})()`);
+    at = g; await wait(2200);
+  }
+  await wait(1200);
+  await b.ev(`(()=>{const e=[...document.querySelectorAll('button')].filter(x=>x.offsetWidth).find(x=>(x.innerText+' '+(x.getAttribute('aria-label')||'')).toLowerCase().includes(${JSON.stringify(answer)}));if(e){e.click();return true}return false})()`);
+  await wait(3200); rec = false; await r;
+}
 try {
   await b.go("https://tinocokids.com/");
   await b.ev(`localStorage.setItem("pablo-lang","en");localStorage.setItem("pablo-kid","");localStorage.setItem("pablo-guide","t-rex")`);
