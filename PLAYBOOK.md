@@ -72,3 +72,6 @@ Decisions (small steps every day):
 |---|---|---|---|---|---|
 | 28 Nov | 179 | +3 to +6 | 113 (pom-pom) | 10 / 39 (by 09:30) | 11/12 |
 | 29 Nov | 180 | +2 (27 Nov) | 120 (27 Nov) | 23/39 (28 Nov) | 11/12 |
+| 30 Nov | 182 | +2 (28 Nov) | 114 (27 Nov) / carousel 7 | 8/6 (29 Nov) | 11/12 |
+
+**Test result, 30 Nov:** the carousel (29 Nov) reached 7 people (17 views, 0 saves, 0 shares) against 111–130 for every Reel. Instagram doesn't push carousels or photos to new people for us, so Reels only for growth. Stories for testers.
